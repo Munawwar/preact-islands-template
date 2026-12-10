@@ -1,4 +1,7 @@
 node_modules/
+client/client_modules/
+client/importmap.json
+client/.nudeps/
 certs/
 hash.txt
 

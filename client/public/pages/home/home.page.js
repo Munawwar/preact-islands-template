@@ -1,4 +1,5 @@
 import { html } from 'htm/preact'
+import { renderToString } from 'preact-render-to-string'
 import { Island1 } from './home.islands.js'
 import { HomeLayout } from '../../layouts/HomeLayout.js'
 
@@ -14,10 +15,8 @@ function Page({ pageContext }) {
   `
 }
 
-// Server render helper
-// Not importing 'preact-render-to-string'.renderToString directly,
-// because it will end up unnecessarily in the client side bundle
-function pageToHtml(renderToString, pageContext) {
+// Server render helper (*.page.js is SSR-only and never loaded in the browser)
+function pageToHtml(pageContext) {
   return renderToString(html`<${Page} pageContext=${pageContext} />`)
 }
 

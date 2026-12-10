@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "useTabs": false,
+  "singleQuote": true,
+  "semi": false,
+  "ignorePatterns": [
+    "package-lock.json",
+    "server/package-lock.json",
+    "client/package-lock.json",
+    "server/hash.txt",
+    "tsconfig*.json"
+  ]
+}

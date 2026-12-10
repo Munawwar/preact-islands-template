@@ -1,8 +1,16 @@
 import path from 'node:path'
 import fs from 'node:fs'
-import { publicDirectory, publicURLPath } from './paths.js'
+import { stringify } from 'html-safe-json'
+import { publicDirectory, publicURLPath, importMapFile } from './paths.js'
 
 const isProduction = process.env.NODE_ENV === 'production'
+const preloadSpecifiers = ['preact', 'preact/hooks', 'htm', 'htm/preact']
+
+function readImportMap() {
+  return JSON.parse(fs.readFileSync(importMapFile, 'utf-8'))
+}
+
+const cachedImportMap = isProduction ? readImportMap() : null
 
 async function getPage(pageName, hostname) {
   const islandJSFile = path.resolve(publicDirectory, `pages/${pageName}/${pageName}.islands.js`)
@@ -14,23 +22,12 @@ async function getPage(pageName, hostname) {
     .then(() => true)
     .catch(() => false)
 
-  const importMaps = `
-    <script type="importmap">
-      {
-        "imports": {
-          "preact": "https://unpkg.com/preact@10.19.1/dist/preact.module.js",
-          "preact/hooks": "https://unpkg.com/preact@10.19.1/hooks/dist/hooks.module.js",
-          "htm/preact": "https://unpkg.com/htm@3.1.1/preact/standalone.module.js"
-        }
-      }
-    </script>
-  `
-  const preloadJs = doesIslandsFileExists
-    ? [
-        'https://unpkg.com/preact@10.19.1/dist/preact.module.js',
-        'https://unpkg.com/preact@10.19.1/hooks/dist/hooks.module.js',
-        'https://unpkg.com/htm@3.1.1/preact/standalone.module.js',
-      ]
+  const importMap = doesIslandsFileExists ? (cachedImportMap ?? readImportMap()) : null
+  const importMaps = importMap
+    ? /* html */ `<script type="importmap">${stringify(importMap)}</script>`
+    : ''
+  const preloadJs = importMap
+    ? preloadSpecifiers.map((specifier) => importMap.imports?.[specifier]).filter(Boolean)
     : []
   const exports = await import(pageEntryFile)
   const liveReloadScript = isProduction

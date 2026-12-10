@@ -1,5 +1,4 @@
 import { stringify } from 'html-safe-json'
-import { renderToString } from 'preact-render-to-string'
 import getPage from '../../getPage.js'
 import { publicURLPath } from '../../paths.js'
 
@@ -14,15 +13,17 @@ export default async (req, reply) => {
     css,
     exports: { pageToHtml },
     liveReloadScript,
+    importMaps,
   } = await getPage('about', req.hostname)
 
   const { pathname } = new URL(req.url, 'http://localhost:80')
   const pageContext = { urlPathname: pathname, publicURLPath }
-  const pageHtml = pageToHtml(renderToString, pageContext)
+  const pageHtml = pageToHtml(pageContext)
   const html = /* html */ `
     <!DOCTYPE html>
     <html>
       <head>
+        ${importMaps}
         <link rel="stylesheet" href="${css}">
         ${preloadJs.map((js) => /* html */ `<link rel="modulepreload" href="${js}">`).join('\n')}
         <script>window.pageContext=${stringify(pageContext)};</script>

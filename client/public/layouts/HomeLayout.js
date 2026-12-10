@@ -76,12 +76,8 @@ const HomeLayout = function ({ children, pageContext }) {
       <${Layout}>
         <${Sidebar}>
           <${Logo} />
-          <${Link} class="HomeLayout-navitem" href="/">
-            Home
-          </${Link}>
-          <${Link} class="HomeLayout-navitem" href="/about">
-            About
-          </${Link}>
+          <${Link} class="HomeLayout-navitem" href="/"> Home </${Link}>
+          <${Link} class="HomeLayout-navitem" href="/about"> About </${Link}>
         </${Sidebar}>
         <${Content}>${children}</${Content}>
       </${Layout}>

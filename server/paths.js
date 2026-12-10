@@ -5,9 +5,13 @@ import fs, { promises as fsPromises } from 'node:fs'
 
 const isProduction = process.env.NODE_ENV === 'production'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const root = path.resolve(__dirname, `../`)
-const publicDirectoryRelative = 'public/'
-const publicDirectory = `${root}/${publicDirectoryRelative}`
+const root = path.resolve(__dirname, '../')
+const clientDirectory = path.join(root, 'client')
+const publicDirectoryRelative = 'client/public/'
+const publicDirectory = path.join(clientDirectory, 'public')
+const clientModulesDirectory = path.join(clientDirectory, 'client_modules')
+const clientModulesURLPath = '/client_modules'
+const importMapFile = path.join(clientDirectory, 'importmap.json')
 
 async function computePublicDirHash() {
   const { hash } = await hashElement(publicDirectory, {
@@ -18,10 +22,11 @@ async function computePublicDirHash() {
   return hash.slice(0, 8).replace(/\+/g, '-')
 }
 
+const hashFile = path.join(__dirname, 'hash.txt')
 let publicURLPath
 
-if (isProduction && fs.existsSync('./hash.txt')) {
-  publicURLPath = `/public/${await fsPromises.readFile('./hash.txt', { encoding: 'utf-8' })}`
+if (isProduction && fs.existsSync(hashFile)) {
+  publicURLPath = `/public/${(await fsPromises.readFile(hashFile, { encoding: 'utf-8' })).trim()}`
 } else {
   publicURLPath = `/public/${await computePublicDirHash()}`
 }
@@ -29,8 +34,12 @@ if (isProduction && fs.existsSync('./hash.txt')) {
 export {
   __dirname,
   root,
+  clientDirectory,
   publicDirectory,
   publicDirectoryRelative,
   publicURLPath,
+  clientModulesDirectory,
+  clientModulesURLPath,
+  importMapFile,
   computePublicDirHash,
 }
