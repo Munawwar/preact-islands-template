@@ -3,7 +3,7 @@
 Example repo to start a [island architecture](https://jasonformat.com/islands-architecture/) website with Preact and Fastify.
 
 - <span aria-hidden>🐇</span> No build¹
-- <span aria-hidden>🤵‍♂️</span> Fastify server (HTTP2)
+- <span aria-hidden>🤵‍♂️</span> Fastify server (optional HTTP/2)
 - <span aria-hidden>🔄</span> Live reload on dev
 - <span aria-hidden>🌐</span> Static files deployable to S3 behind a CDN
 
@@ -13,19 +13,6 @@ NOTE: Requires Node.js 20.6+ (tested on Node 22) for `module.register()` ([hot-h
 
 ## Dev setup
 
-For HTTP/2 to work, a self-signed certificate and key need to be created:
-
-```sh
-mkdir certs
-cd certs
-openssl req -x509 -out localhost.crt -keyout localhost.key \
-  -newkey rsa:2048 -nodes -sha256 \
-  -subj '/CN=localhost' -extensions EXT -config <( \
-   printf "[dn]\nCN=localhost\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltName=DNS:localhost\nkeyUsage=digitalSignature\nextendedKeyUsage=serverAuth")
-```
-
-Then
-
 ```sh
 npm run ci:all
 
@@ -34,6 +21,19 @@ npm run dev
 
 # Prod
 npm run start
+```
+
+### Optional: enable HTTP/2 locally
+
+If `certs/localhost.key` and `certs/localhost.crt` exist, the server automatically starts with HTTPS + HTTP/2 (otherwise it uses plain HTTP):
+
+```sh
+mkdir certs
+cd certs
+openssl req -x509 -out localhost.crt -keyout localhost.key \
+  -newkey rsa:2048 -nodes -sha256 \
+  -subj '/CN=localhost' -extensions EXT -config <( \
+   printf "[dn]\nCN=localhost\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltName=DNS:localhost\nkeyUsage=digitalSignature\nextendedKeyUsage=serverAuth")
 ```
 
 VSCode note: Install the [htm-tools](https://github.com/Munawwar/htm-tools) VS Code extension (`htm-vscode.vsix`) for syntax highlighting (both `htm` tagged templates and `/* html */` string templates), autocompletion, hover types, and live HTML/TypeScript diagnostics.
