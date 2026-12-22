@@ -12,6 +12,10 @@ function readImportMap() {
 
 const cachedImportMap = isProduction ? readImportMap() : null
 
+/**
+ * @param {string} pageName
+ * @param {string} hostname
+ */
 async function getPage(pageName, hostname) {
   const islandJSFile = path.resolve(publicDirectory, `pages/${pageName}/${pageName}.islands.js`)
   const pageEntryFile = path.resolve(publicDirectory, `pages/${pageName}/${pageName}.page.js`)

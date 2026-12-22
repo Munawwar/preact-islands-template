@@ -3,8 +3,8 @@ import getPage from '../../getPage.js'
 import { publicURLPath } from '../../paths.js'
 
 /**
- * @param {import('fastify').FastifyRequest} req
- * @param {import('fastify').FastifyReply} reply
+ * @param {AppRequest} req
+ * @param {AppReply} reply
  */
 export default async (req, reply) => {
   const {

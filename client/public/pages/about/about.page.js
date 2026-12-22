@@ -2,6 +2,9 @@ import { html } from 'htm/preact'
 import { renderToString } from 'preact-render-to-string'
 import { HomeLayout } from '../../layouts/HomeLayout.js'
 
+/**
+ * @param {{ pageContext: PageContext }} props
+ */
 function Page({ pageContext }) {
   return html`
     <${HomeLayout} pageContext=${pageContext}>
@@ -14,6 +17,9 @@ function Page({ pageContext }) {
 }
 
 // Server render helper (*.page.js is SSR-only and never loaded in the browser)
+/**
+ * @param {PageContext} pageContext
+ */
 function pageToHtml(pageContext) {
   return renderToString(html`<${Page} pageContext=${pageContext} />`)
 }

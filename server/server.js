@@ -11,7 +11,7 @@ import {
   clientModulesURLPath,
 } from './paths.js'
 
-const port = process.env.PORT || 5134
+const port = Number(process.env.PORT) || 5134
 const isDevelopment = process.env.NODE_ENV !== 'production'
 
 const app = Fastify({
@@ -60,14 +60,11 @@ app.register(staticMiddleware, {
 
 // Declare routes
 await Promise.all(
-  routes.map(async ({ method = 'get', pattern, handler: fetchHandler }) => {
-    app[method.toLowerCase()](
-      pattern,
-      /**
-       * @param {import('fastify').FastifyRequest} req
-       * @param {import('fastify').FastifyReply} reply
-       */
-      async (req, reply) => {
+  routes.map(async ({ method = 'GET', pattern, handler: fetchHandler }) => {
+    app.route({
+      method: /** @type {import('fastify').HTTPMethods} */ (method.toUpperCase()),
+      url: pattern,
+      async handler(req, reply) {
         if (isDevelopment) {
           // oxlint-disable-next-line no-console
           console.log('Request:', req.method, req.url)
@@ -81,7 +78,7 @@ await Promise.all(
           throw err
         }
       },
-    )
+    })
   }),
 )
 

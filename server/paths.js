@@ -23,6 +23,7 @@ async function computePublicDirHash() {
 }
 
 const hashFile = path.join(__dirname, 'hash.txt')
+/** @type {string} */
 let publicURLPath
 
 if (isProduction && fs.existsSync(hashFile)) {

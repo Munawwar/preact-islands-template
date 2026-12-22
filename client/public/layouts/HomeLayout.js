@@ -2,6 +2,9 @@ import { html } from 'htm/preact'
 import { PageContextProvider, usePageContext } from '../usePageContext.js'
 import { Link } from './Link.js'
 
+/**
+ * @param {{ children?: import('preact').ComponentChildren }} props
+ */
 const Layout = function ({ children }) {
   return html`
     <div
@@ -16,6 +19,9 @@ const Layout = function ({ children }) {
   `
 }
 
+/**
+ * @param {{ children?: import('preact').ComponentChildren }} props
+ */
 const Sidebar = function ({ children }) {
   return html`
     <div
@@ -33,6 +39,9 @@ const Sidebar = function ({ children }) {
   `
 }
 
+/**
+ * @param {{ children?: import('preact').ComponentChildren }} props
+ */
 const Content = function ({ children }) {
   return html`
     <div
@@ -70,6 +79,9 @@ function Logo() {
   `
 }
 
+/**
+ * @param {{ children?: import('preact').ComponentChildren, pageContext: PageContext }} props
+ */
 const HomeLayout = function ({ children, pageContext }) {
   return html`
     <${PageContextProvider} pageContext=${pageContext}>

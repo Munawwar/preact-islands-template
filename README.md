@@ -36,7 +36,18 @@ npm run dev
 npm run start
 ```
 
-VSCode note: Install [es6-string-html](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) extension to syntax highlight HTML inside of JS template literals.
+VSCode note: Install the [htm-tools](https://github.com/Munawwar/htm-tools) VS Code extension (`htm-vscode.vsix`) for syntax highlighting, autocompletion, hover types, and live HTML/TypeScript diagnostics inside `htm` template literals (and optionally [es6-string-html](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) for the server's `/* html */` string templates).
+
+## Type checking and linting
+
+Client `htm` templates and JSDoc types (`client/tsconfig.json`) are checked with [htm-tools](https://github.com/Munawwar/htm-tools), and server code (`server/tsconfig.json`) is checked with `tsc`:
+
+```sh
+npm run check      # oxlint + htm-tools check (client HTML lint & types) + tsc (server) + oxfmt --check
+npm run lint       # oxlint + htm-tools lint (client HTML/htm rules, zero TS overhead)
+npm run typecheck  # htm-tools types (client) + tsc (server)
+```
+
 ## Structure
 
 Example server uses a config file for mapping URL pattern to server handling function. Config file is at `server/routes.js`. This gives full flexibility on how routes and URLs are handled.
@@ -60,12 +71,13 @@ You will have to do at least a couple of things to production-ize this template:
 Pros
 
 - _Don't have to mess with a build tool_: Simpler local development setup and CI steps.
+- _Type-checked `htm` templates without a build step_: JSDoc types and `htm` templates are checked via [htm-tools](https://github.com/Munawwar/htm-tools).
+
 Cons
 
 - **All-or-nothing cache busting for app files**: Dependencies have granular cache busting via Nudeps, but every change to your own files in `client/public/` still creates a new hash for `/public/<hash>`. It's not too much of a problem especially with CDN maxage / s-maxage headers (CDNs will cache the files for a point of presence and serve files to all users in the area without making a hit to origin server. You can reduce even more load with Cloudflare tiered caching or AWS origin shield).
 - **Unused subpath cleanup**: Because Nudeps maps all exports of each package in `client/package.json` upfront (no file watcher), `client/nudeps.js` excludes unused `preact/*` / `htm/*` subpaths and SSR-only `preact-render-to-string` from the browser import map.
 - **Waterfalls**: More chances of waterfall requests when importing JS, especially if you have lots of nested imports. HTTP/2 and `<link rel="modulepreload">` can only mitigate the effects of this a bit. But again this is an "islands" template. I don't expect "large islands" / lots of JS.
-- **Type checking**: Component props within `htm` tagged template literals cannot be type checked (it is probably possible as [typescript-lit-html-plugin](https://github.com/microsoft/typescript-lit-html-plugin/tree/main) exists, but as of now no one seem to have tried implementing it).
 
 If you want a build step (esbuild) check [main branch](https://github.com/Munawwar/preact-islands-template).
 
