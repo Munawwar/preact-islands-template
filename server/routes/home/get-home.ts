@@ -1,12 +1,9 @@
 import { stringify } from 'html-safe-json'
-import getPage from '../../getPage.js'
-import { publicURLPath } from '../../paths.js'
+import getPage from '../../getPage.ts'
+import { publicURLPath } from '../../paths.ts'
+import type { AppReply, AppRequest } from '../../types.ts'
 
-/**
- * @param {AppRequest} req
- * @param {AppReply} reply
- */
-export default async (req, reply) => {
+export default async (req: AppRequest, reply: AppReply) => {
   const {
     js,
     preloadJs,
@@ -25,7 +22,7 @@ export default async (req, reply) => {
       <head>
         ${importMaps}
         <link rel="stylesheet" href="${css}">
-        ${preloadJs.map((js) => /* html */ `<link rel="modulepreload" href="${js}">`).join('\n')}
+        ${preloadJs.map((url) => /* html */ `<link rel="modulepreload" href="${url}">`).join('\n')}
         <script>window.pageContext=${stringify(pageContext)};</script>
         <script type="module" src="${js}"></script>
         ${liveReloadScript ? /* html */ `<script src="${liveReloadScript}"></script>` : ''}

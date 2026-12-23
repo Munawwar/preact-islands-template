@@ -1,22 +1,23 @@
 import path from 'node:path'
 import fs from 'node:fs'
 import { stringify } from 'html-safe-json'
-import { publicDirectory, publicURLPath, importMapFile } from './paths.js'
+import { publicDirectory, publicURLPath, importMapFile } from './paths.ts'
+
+interface ImportMap {
+  imports?: Record<string, string>
+  scopes?: Record<string, Record<string, string>>
+}
 
 const isProduction = process.env.NODE_ENV === 'production'
 const preloadSpecifiers = ['preact', 'preact/hooks', 'htm', 'htm/preact']
 
-function readImportMap() {
-  return JSON.parse(fs.readFileSync(importMapFile, 'utf-8'))
+function readImportMap(): ImportMap {
+  return JSON.parse(fs.readFileSync(importMapFile, 'utf-8')) as ImportMap
 }
 
 const cachedImportMap = isProduction ? readImportMap() : null
 
-/**
- * @param {string} pageName
- * @param {string} hostname
- */
-async function getPage(pageName, hostname) {
+async function getPage(pageName: string, hostname: string) {
   const islandJSFile = path.resolve(publicDirectory, `pages/${pageName}/${pageName}.islands.js`)
   const pageEntryFile = path.resolve(publicDirectory, `pages/${pageName}/${pageName}.page.js`)
   const cssFile = `${publicURLPath}/pages/${pageName}/${pageName}.page.css`
@@ -31,7 +32,9 @@ async function getPage(pageName, hostname) {
     ? /* html */ `<script type="importmap">${stringify(importMap)}</script>`
     : ''
   const preloadJs = importMap
-    ? preloadSpecifiers.map((specifier) => importMap.imports?.[specifier]).filter(Boolean)
+    ? preloadSpecifiers
+        .map((specifier) => importMap.imports?.[specifier])
+        .filter((url): url is string => Boolean(url))
     : []
   const exports = await import(pageEntryFile)
   const liveReloadScript = isProduction

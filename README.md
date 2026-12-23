@@ -7,7 +7,7 @@ Example repo to start a [island architecture](https://jasonformat.com/islands-ar
 - <span aria-hidden>🔄</span> Live reload on dev
 - <span aria-hidden>🌐</span> Static files deployable to S3 behind a CDN
 
-NOTE: Requires Node.js 22.18+ (active/maintenance LTS) for `module.register()` ([hot-hook](https://github.com/Julien-R44/hot-hook)) and `node --watch` during development.
+NOTE: Requires Node.js 22.18+ (active/maintenance LTS) for native TypeScript type stripping (`server/*.ts`), `module.register()` ([hot-hook](https://github.com/Julien-R44/hot-hook)), and `node --watch` during development.
 
 ¹ Well, `npm install` is like a little build step, and [Nudeps](https://github.com/nudeps/nudeps) is used for client dependencies. There is a tiny folder hash build step for busting app files cache as well.
 
@@ -50,7 +50,7 @@ npm run typecheck  # htm-tools types (client) + tsc (server)
 
 ## Structure
 
-Example server uses a config file for mapping URL pattern to server handling function. Config file is at `server/routes.js`. This gives full flexibility on how routes and URLs are handled.
+Example server uses a config file for mapping URL pattern to server handling function. Config file is at `server/routes.ts`. This gives full flexibility on how routes and URLs are handled.
 
 Entry files to a page should be placed in `client/public/pages/{name}/{name}.page.js`. Entry files server-render the entire page's HTML (importing `preact-render-to-string` directly, since `*.page.js` never runs in the browser), and can optionally include islands from `client/public/pages/{name}/{name}.islands.js`.
 

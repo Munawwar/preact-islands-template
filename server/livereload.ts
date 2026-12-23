@@ -1,5 +1,5 @@
 import livereload from 'livereload'
-import { publicDirectory, root, importMapFile } from './paths.js'
+import { publicDirectory, root, importMapFile } from './paths.ts'
 
 const lrserver = livereload.createServer({
   port: 35731,

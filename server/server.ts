@@ -1,15 +1,16 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import Fastify from 'fastify'
+import Fastify, { type FastifyInstance, type HTTPMethods } from 'fastify'
 import staticMiddleware from '@fastify/static'
 import compressMiddleware from '@fastify/compress'
-import routes from './routes.js'
+import routes from './routes.ts'
 import {
   publicURLPath,
   publicDirectory,
   clientModulesDirectory,
   clientModulesURLPath,
-} from './paths.js'
+} from './paths.ts'
+import type { AppServer } from './types.ts'
 
 const port = Number(process.env.PORT) || 5134
 const isDevelopment = process.env.NODE_ENV !== 'production'
@@ -17,18 +18,15 @@ const certKeyPath = 'certs/localhost.key'
 const certPath = 'certs/localhost.crt'
 const hasCerts = fs.existsSync(certKeyPath) && fs.existsSync(certPath)
 
-/** @type {import('fastify').FastifyInstance<AppServer>} */
-const app = /** @type {any} */ (
-  hasCerts
-    ? Fastify({
-        http2: true,
-        https: {
-          key: fs.readFileSync(certKeyPath),
-          cert: fs.readFileSync(certPath),
-        },
-      })
-    : Fastify()
-)
+const app = (hasCerts
+  ? Fastify({
+      http2: true,
+      https: {
+        key: fs.readFileSync(certKeyPath),
+        cert: fs.readFileSync(certPath),
+      },
+    })
+  : Fastify()) as unknown as FastifyInstance<AppServer>
 
 // TODO: If you move your files to S3/CDN then you can remove this middleware.
 await app.register(compressMiddleware)
@@ -70,7 +68,7 @@ await app.register(staticMiddleware, {
 await Promise.all(
   routes.map(async ({ method = 'GET', pattern, handler: fetchHandler }) => {
     app.route({
-      method: /** @type {import('fastify').HTTPMethods} */ (method.toUpperCase()),
+      method: method.toUpperCase() as HTTPMethods,
       url: pattern,
       async handler(req, reply) {
         if (isDevelopment) {

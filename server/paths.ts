@@ -13,7 +13,7 @@ const clientModulesDirectory = path.join(clientDirectory, 'client_modules')
 const clientModulesURLPath = '/client_modules'
 const importMapFile = path.join(clientDirectory, 'importmap.json')
 
-async function computePublicDirHash() {
+async function computePublicDirHash(): Promise<string> {
   const { hash } = await hashElement(publicDirectory, {
     algo: 'sha256',
     folders: { exclude: ['.*'] },
@@ -23,8 +23,7 @@ async function computePublicDirHash() {
 }
 
 const hashFile = path.join(__dirname, 'hash.txt')
-/** @type {string} */
-let publicURLPath
+let publicURLPath: string
 
 if (isProduction && fs.existsSync(hashFile)) {
   publicURLPath = `/public/${(await fsPromises.readFile(hashFile, { encoding: 'utf-8' })).trim()}`

@@ -59,7 +59,7 @@
       }
     },
     {
-      "files": ["server/**/*.js"],
+      "files": ["server/**/*.ts"],
       "rules": {
         "no-restricted-imports": [
           "error",
@@ -67,7 +67,7 @@
             "patterns": [
               {
                 "regex": "(^|/)client(/|$)",
-                "message": "Server code must not import from client/ (load pages via getPage.js)."
+                "message": "Server code must not import from client/ (load pages via getPage.ts)."
               }
             ]
           }
