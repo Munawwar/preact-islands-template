@@ -7,7 +7,7 @@ Example repo to start a [island architecture](https://jasonformat.com/islands-ar
 - <span aria-hidden>🔄</span> Live reload on dev
 - <span aria-hidden>🌐</span> Static files deployable to S3 behind a CDN
 
-NOTE: Requires Node.js 20.6+ (tested on Node 22) for `module.register()` ([hot-hook](https://github.com/Julien-R44/hot-hook)) and `node --watch` during development.
+NOTE: Requires Node.js 22.18+ (active/maintenance LTS) for `module.register()` ([hot-hook](https://github.com/Julien-R44/hot-hook)) and `node --watch` during development.
 
 ¹ Well, `npm install` is like a little build step, and [Nudeps](https://github.com/nudeps/nudeps) is used for client dependencies. There is a tiny folder hash build step for busting app files cache as well.
 
